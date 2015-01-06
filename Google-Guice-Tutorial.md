@@ -1,3 +1,47 @@
 Google Guice is an open source software framework which provides support for dependency injection using annotations to configure Java objects.
 
 Following is an example for beginners.
+
+***
+### 1. Add dependencies
+
+***
+
+File : pom.xml
+
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+	http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.prapps.tutorial</groupId>
+  <artifactId>google-guice</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0.0-SNAPSHOT</version>
+  <name>google-guice</name>
+  <url>http://maven.apache.org</url>
+  
+  <dependencies>
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j</artifactId>
+			<version>1.2.17</version>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.11</version>
+		</dependency>
+		<dependency>
+			<groupId>com.google.inject</groupId>
+			<artifactId>guice</artifactId>
+			<version>3.0</version>
+		</dependency>
+	</dependencies>
+</project>
+```
+
+### 2. Create the project structure
+![project structure](/home/pratik/Desktop/project_structure.png)
