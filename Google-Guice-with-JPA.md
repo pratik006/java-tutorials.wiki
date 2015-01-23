@@ -64,6 +64,10 @@ File : pom.xml
 	</dependencies>
 </project>
 ```
+### 2. Create the project structure 
+![project structure](https://github.com/pratik006/tutorials/blob/master/google-guice-jpa/docs/project_structure.png)
+
+### 3. VO class
 
 ```
 package com.prapps.tutorial.guice.vo;
@@ -128,7 +132,55 @@ public interface EmployeeDao {
 	List<Employee> findEmployee(String name);
 }
 ```
-### 6. DAO Implementation
+### 6. Service Implementation
+```
+package com.prapps.tutorial.guice.service.impl;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+import com.google.inject.Inject;
+import com.google.inject.persist.Transactional;
+import com.prapps.tutorial.guice.dao.api.EmployeeDao;
+import com.prapps.tutorial.guice.service.api.EmployeeService;
+import com.prapps.tutorial.guice.vo.Employee;
+
+public class EmployeeServiceImpl implements EmployeeService {
+
+	@Inject private EmployeeDao employeeDao;
+	
+	@Transactional
+	public void addEmployee(Employee employee) {
+		com.prapps.tutorial.guice.entities.Employee emp = new com.prapps.tutorial.guice.entities.Employee(
+				employee.getId(),
+				employee.getName(),
+				employee.getSalary()
+				);
+		employeeDao.save(emp);
+	}
+
+	public Collection<Employee> searchEmployeeByName(String name) {
+		Collection<Employee> result = new ArrayList<Employee>();
+		List<com.prapps.tutorial.guice.entities.Employee> employees = employeeDao.findEmployee(name);
+		for(com.prapps.tutorial.guice.entities.Employee emp : employees) {
+			result.add(new Employee(emp.getId(), emp.getName(), emp.getSalary()));
+		}
+		return result;
+	}
+
+	public Employee searchEmployeeById(Long id) {
+		com.prapps.tutorial.guice.entities.Employee employee = employeeDao.findEmployeeById(id);
+		Employee empvo = new Employee();
+		empvo.setId(employee.getId());
+		empvo.setName(employee.getName());
+		empvo.setSalary(employee.getSalary());
+		return empvo;
+	}
+
+}
+```
+### 7. DAO Implementation
 ```
 package com.prapps.tutorial.guice.dao.impl;
 
@@ -169,6 +221,148 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	
 	public void save(Employee employee) {
 		emp.get().merge(employee);
+	}
+}
+```
+### 8. persistence.xml
+```xml
+<persistence xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd" version="2.0">
+	<persistence-unit name="employee-persister" transaction-type="RESOURCE_LOCAL">
+		<provider>org.hibernate.ejb.HibernatePersistence</provider>
+		
+		<class>com.prapps.tutorial.guice.entities.Employee</class>
+
+		<properties>
+			<property name="javax.persistence.jdbc.driver" value="org.h2.Driver" />
+			<property name="javax.persistence.jdbc.url" value="jdbc:h2:mem:test" />
+			<property name="javax.persistence.jdbc.user" value="sa" />
+			<property name="javax.persistence.jdbc.password" value="" />
+			<property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect" />
+			<property name="hibernate.hbm2ddl.auto" value="create-drop" />
+			<property name="show_sql" value="true" />
+			<property name="hibernate.show_sql" value="true" />
+			<property name="hibernate.temp.use_jdbc_metadata_defaults" value="false" />
+		</properties>
+	</persistence-unit>
+</persistence>
+```
+
+### 9. Guice configuration
+```
+package com.prapps.tutorial.guice.ioc;
+
+import com.google.inject.AbstractModule;
+import com.google.inject.Singleton;
+import com.google.inject.matcher.Matchers;
+import com.google.inject.persist.jpa.JpaPersistModule;
+import com.prapps.tutorial.guice.aop.LogAspect;
+import com.prapps.tutorial.guice.dao.api.EmployeeDao;
+import com.prapps.tutorial.guice.dao.impl.EmployeeDaoImpl;
+import com.prapps.tutorial.guice.service.api.EmployeeService;
+import com.prapps.tutorial.guice.service.impl.EmployeeServiceImpl;
+
+public class EmployeeAppInjector extends AbstractModule {
+
+	@Override
+	protected void configure() {
+		install(new JpaPersistModule("employee-persister"));
+		bind(EmployeeService.class).to(EmployeeServiceImpl.class).in(Singleton.class);
+		bind(EmployeeDao.class).to(EmployeeDaoImpl.class).in(Singleton.class);
+		LogAspect logAspect = new LogAspect();
+		requestInjection(logAspect);
+		bindInterceptor(Matchers.subclassesOf(EmployeeService.class), Matchers.any(), logAspect);
+		bind(PersistenceInitializer.class);
+	}
+}
+```
+### 10. Start the Persistence Service
+```
+package com.prapps.tutorial.guice.ioc;
+
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import com.google.inject.persist.PersistService;
+
+@Singleton
+public class PersistenceInitializer {
+
+	@Inject
+	PersistenceInitializer(PersistService service) {
+		service.start();
+		// At this point JPA is started and ready.
+	}
+}
+```
+### 11. Test Client
+```
+package com.prapps.tutorial.guice;
+
+import java.util.Collection;
+
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+
+import com.google.inject.Guice;
+import com.google.inject.Injector;
+import com.prapps.tutorial.guice.ioc.EmployeeAppInjector;
+import com.prapps.tutorial.guice.ioc.PersistenceInitializer;
+import com.prapps.tutorial.guice.service.api.EmployeeService;
+import com.prapps.tutorial.guice.vo.Employee;
+
+public class GuiceTestClient {
+
+	private static final Logger LOG = Logger.getLogger(GuiceTestClient.class);
+	private EmployeeService employeeService; 
+	
+	@Before public void setUp() {
+		Injector injector = Guice.createInjector(new EmployeeAppInjector());        
+		PersistenceInitializer ps = injector.getInstance(PersistenceInitializer.class);
+		employeeService = injector.getInstance(EmployeeService.class);
+	}
+	
+	@Test
+	public void testAddEmployee() {
+		Employee employee = new Employee();
+		employee.setId(101l);
+		employee.setName("Souvik Majumder");
+		employee.setSalary(1234.0d);
+		employeeService.addEmployee(employee);
+		
+		employee = new Employee();
+		employee.setId(102l);
+		employee.setName("Pratik Sengupta");
+		employee.setSalary(4321.0d);
+		employeeService.addEmployee(employee);
+		
+		employee = new Employee();
+		employee.setId(103l);
+		employee.setName("Debojit Chatterjee");
+		employee.setSalary(8675.0d);
+		employeeService.addEmployee(employee);
+	}
+	
+	@Test
+	public void testSearchEmployee() {
+		testAddEmployee();
+		
+		Employee employee = employeeService.searchEmployeeById(101l);
+		assert("Souvik Majumder".equals(employee.getName()));
+		assert(1234d == employee.getSalary());
+	}
+	
+	@Test
+	public void testSearchEmployeeByName() {
+		testAddEmployee();
+		
+		Collection<Employee> employees = employeeService.searchEmployeeByName("Pratik Sengupta");
+		assert(1 == employees.size());
+		
+		Employee employee = employees.iterator().next();
+		assert("Pratik Sengupta".equals(employee.getName()));
+		assert(4321d == employee.getSalary());
+		LOG.debug(employee);
 	}
 }
 ```
