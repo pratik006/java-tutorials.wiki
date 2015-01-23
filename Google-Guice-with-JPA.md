@@ -67,7 +67,7 @@ File : pom.xml
 ### 2. Create the project structure 
 ![project structure](https://github.com/pratik006/tutorials/blob/master/google-guice-jpa/docs/project_structure.png)
 
-### 3. VO class
+### 3. Create the VO class
 
 ```
 package com.prapps.tutorial.guice.vo;
@@ -324,7 +324,7 @@ public class EmployeeAppInjector extends AbstractModule {
 
 	@Override
 	protected void configure() {
-		// **"employee-persister"** is defined in the persistence.xml
+		// "employee-persister" is defined in the persistence.xml
 		install(new JpaPersistModule("employee-persister"));
 		bind(EmployeeService.class).to(EmployeeServiceImpl.class).in(Singleton.class);
 		bind(EmployeeDao.class).to(EmployeeDaoImpl.class).in(Singleton.class);
