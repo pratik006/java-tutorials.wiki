@@ -98,7 +98,63 @@ public class Employee {
 	}
 }
 ```
-### 4. Service Interface
+### 4. Create the Entity
+```
+package com.prapps.tutorial.guice.entities;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+@Entity
+@Table(name="EMPLOYEE")
+public class Employee {
+
+	@Id
+	@Column(name="ID")
+	private long id;
+	@Column(name="NAME")
+	private String name;
+	@Column(name="SALARY")
+	private double salary;
+	
+	public Employee() {
+		// TODO Auto-generated constructor stub
+	}
+	
+	public Employee(long id, String name, double salary) {
+		this.id = id;
+		this.name = name;
+		this.salary = salary;
+	}
+	
+	public long getId() {
+		return id;
+	}
+	public void setId(long id) {
+		this.id = id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public double getSalary() {
+		return salary;
+	}
+	public void setSalary(double salary) {
+		this.salary = salary;
+	}
+	@Override
+	public String toString() {
+		return "Employee [id=" + id + ", name=" + name + ", salary=" + salary + "]";
+	}
+	
+}
+```
+### 5. Add the Service Interface
 
 ```
 package com.prapps.tutorial.guice.service.api;
@@ -117,7 +173,7 @@ public interface EmployeeService {
 }
 ```
 
-### 5. DAO Interface
+### 6. Add the DAO Interface
 ```
 package com.prapps.tutorial.guice.dao.api;
 
@@ -132,7 +188,7 @@ public interface EmployeeDao {
 	List<Employee> findEmployee(String name);
 }
 ```
-### 6. Service Implementation
+### 7. Service Implementation
 ```
 package com.prapps.tutorial.guice.service.impl;
 
@@ -180,7 +236,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 }
 ```
-### 7. DAO Implementation
+### 8. DAO Implementation
 ```
 package com.prapps.tutorial.guice.dao.impl;
 
@@ -224,7 +280,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 	}
 }
 ```
-### 8. persistence.xml
+### 9. persistence.xml
 ```xml
 <persistence xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd" version="2.0">
@@ -248,7 +304,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 </persistence>
 ```
 
-### 9. Guice configuration
+### 10. Guice configuration
 ```
 package com.prapps.tutorial.guice.ioc;
 
@@ -276,7 +332,7 @@ public class EmployeeAppInjector extends AbstractModule {
 	}
 }
 ```
-### 10. Start the Persistence Service
+### 11. Start the Persistence Service
 ```
 package com.prapps.tutorial.guice.ioc;
 
@@ -294,7 +350,7 @@ public class PersistenceInitializer {
 	}
 }
 ```
-### 11. Test Client
+### 12. Test Client - Add the client to test the configuration
 ```
 package com.prapps.tutorial.guice;
 
@@ -366,7 +422,7 @@ public class GuiceTestClient {
 	}
 }
 ```
-### 12. Log4j.xml
+### 13. Log4j.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
