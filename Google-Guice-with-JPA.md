@@ -333,6 +333,8 @@ public class EmployeeAppInjector extends AbstractModule {
 }
 ```
 ### 11. Start the Persistence Service
+This class starts the persistence service otherwise it will throw a Null
+PointerException while accessing database.
 ```
 package com.prapps.tutorial.guice.ioc;
 
@@ -373,7 +375,8 @@ public class GuiceTestClient {
 	private EmployeeService employeeService; 
 	
 	@Before public void setUp() {
-		Injector injector = Guice.createInjector(new EmployeeAppInjector());        
+		Injector injector = Guice.createInjector(new EmployeeAppInjector());
+		//To start the jpa service add the following line        
 		PersistenceInitializer ps = injector.getInstance(PersistenceInitializer.class);
 		employeeService = injector.getInstance(EmployeeService.class);
 	}
