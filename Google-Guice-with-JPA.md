@@ -237,6 +237,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 }
 ```
 ### 8. DAO Implementation
+Note: We should use Provider<EntityManjager> entityManager instead of directly injecting the entityManager by @inject EntityManager entityManager as in the later approach every invocation will be a new transaction.
 ```
 package com.prapps.tutorial.guice.dao.impl;
 
@@ -464,3 +465,5 @@ public class GuiceTestClient {
 
 </log4j:configuration>
 ```
+### Conclusion
+Point to keep in mind is to start the PersistenceService.
