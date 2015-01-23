@@ -1,4 +1,5 @@
 # Google Guice with JPA configuration
+The following sections will get you started with the basic configuration of google-guice with JPA. This is intended for a beginner not for an advanced user. The source code can be downloaded as well. 
 
 ***
 ### 1. Add dependencies
@@ -237,7 +238,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 }
 ```
 ### 8. DAO Implementation
-Note: When the DAO class is singleton the entityManager Provider should be used instead of directly injecting the entityManager by @inject EntityManager entityManager as in the later approach every invocation will be a new transaction.
+Note: When the DAO class is singleton the entityManager Provider should be used instead of directly injecting the entityManager by @inject EntityManager entityManager as in the later approach every invocation will be a new transaction. 
 ```
 package com.prapps.tutorial.guice.dao.impl;
 
@@ -305,8 +306,28 @@ A simple database configuration with H2 database. Note the persistent-unit name 
 	</persistence-unit>
 </persistence>
 ```
+### 10. Start the Persistence Service
+This class starts the persistence service otherwise it will throw a Null
+PointerException while accessing database. This can be further configured based on needs.
+```
+package com.prapps.tutorial.guice.ioc;
 
-### 10. Guice configuration
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import com.google.inject.persist.PersistService;
+
+@Singleton
+public class PersistenceInitializer {
+
+	@Inject
+	PersistenceInitializer(PersistService service) {
+		service.start();
+		// At this point JPA is started and ready.
+	}
+}
+```
+
+### 11. Guice configuration
 ```
 package com.prapps.tutorial.guice.ioc;
 
@@ -335,26 +356,10 @@ public class EmployeeAppInjector extends AbstractModule {
 	}
 }
 ```
-### 11. Start the Persistence Service
-This class starts the persistence service otherwise it will throw a Null
-PointerException while accessing database.
-```
-package com.prapps.tutorial.guice.ioc;
+For deploying in web environments 
+      ```filter("/*").through(PersistFilter.class); ```
+should be used and PersistenceInitializer is not required.
 
-import com.google.inject.Inject;
-import com.google.inject.Singleton;
-import com.google.inject.persist.PersistService;
-
-@Singleton
-public class PersistenceInitializer {
-
-	@Inject
-	PersistenceInitializer(PersistService service) {
-		service.start();
-		// At this point JPA is started and ready.
-	}
-}
-```
 ### 12. Test Client - Add the client to test the configuration
 ```
 package com.prapps.tutorial.guice;
