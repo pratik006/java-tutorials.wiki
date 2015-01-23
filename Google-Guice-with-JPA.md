@@ -237,7 +237,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 }
 ```
 ### 8. DAO Implementation
-Note: We should use Provider<EntityManjager> entityManager instead of directly injecting the entityManager by @inject EntityManager entityManager as in the later approach every invocation will be a new transaction.
+Note: When the DAO class is singleton the entityManager Provider should be used instead of directly injecting the entityManager by @inject EntityManager entityManager as in the later approach every invocation will be a new transaction.
 ```
 package com.prapps.tutorial.guice.dao.impl;
 
@@ -282,6 +282,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 }
 ```
 ### 9. persistence.xml
+A simple database configuration with H2 database. Note the persistent-unit name should match while installing the JPAPersistModule in the next section.
 ```xml
 <persistence xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd" version="2.0">
@@ -323,6 +324,7 @@ public class EmployeeAppInjector extends AbstractModule {
 
 	@Override
 	protected void configure() {
+		// **"employee-persister"** is defined in the persistence.xml
 		install(new JpaPersistModule("employee-persister"));
 		bind(EmployeeService.class).to(EmployeeServiceImpl.class).in(Singleton.class);
 		bind(EmployeeDao.class).to(EmployeeDaoImpl.class).in(Singleton.class);
