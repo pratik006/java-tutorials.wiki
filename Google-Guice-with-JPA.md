@@ -1,5 +1,5 @@
 # Google Guice with JPA configuration
-The following sections will get you started with the basic configuration of google-guice with JPA. This is intended for a beginner not for an advanced user. The source code can be downloaded as well. 
+The following sections will get you started with the basic configuration of google-guice with JPA with a complete working example. The source code can be downloaded as well. This is intended for a beginner not for an advanced user.
 
 ***
 ### 1. Add dependencies
@@ -237,6 +237,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 }
 ```
+It is important to note that the method **addEmployee** is annotated with **com.google.inject.persist.Transactional**.
 ### 8. DAO Implementation
 Note: When the DAO class is singleton the entityManager Provider should be used instead of directly injecting the entityManager by @inject EntityManager entityManager as in the later approach every invocation will be a new transaction. 
 ```
@@ -473,4 +474,5 @@ public class GuiceTestClient {
 </log4j:configuration>
 ```
 ### Conclusion
-Point to keep in mind is to start the PersistenceService.
+Point to keep in mind is to start the PersistenceService when using in local environment. For further info please visit [https://github.com/google/guice/wiki/JPA](https://github.com/google/guice/wiki/JPA) and to learn about transactional strategies refer to
+[https://github.com/google/guice/wiki/Transactions](https://github.com/google/guice/wiki/Transactions)
