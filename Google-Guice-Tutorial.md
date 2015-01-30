@@ -48,7 +48,7 @@ File : pom.xml
 
 ### 3. VO class
 
-```
+```java
 package com.prapps.tutorial.guice.vo;
 
 public class Employee {
@@ -79,7 +79,7 @@ public class Employee {
 ```
 ### 4. Service Interface
 
-```
+```java
 package com.prapps.tutorial.guice.service.api;
 
 import java.util.Collection;
@@ -97,7 +97,7 @@ public interface EmployeeService {
 ```
 ### 5. ServiceImpl class
 
-```
+```java
 package com.prapps.tutorial.guice.service.impl;
 
 import java.util.ArrayList;
@@ -134,7 +134,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 }
 ```
 ### 6. Logger class
-```
+```java
 package com.prapps.tutorial.guice.aop;
 
 import org.aopalliance.intercept.MethodInterceptor;
@@ -161,7 +161,7 @@ public class LogAspect implements MethodInterceptor {
 }
 ```
 ### 7. Injector class
-```
+```java
 package com.prapps.tutorial.guice.ioc;
 
 import com.google.inject.AbstractModule;
@@ -183,7 +183,7 @@ public class EmployeeAppInjector extends AbstractModule {
 }
 ```
 ### 8. Tester class
-```
+```java
 package com.prapps.tutorial.guice;
 
 import java.util.Collection;
@@ -250,7 +250,7 @@ public class Tester {
 }
 ```
 ### 6. Log4j.xml
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
 <log4j:configuration debug="true"
