@@ -1,5 +1,9 @@
+Bean wiring with 'Annotation Only' was a dream for many xml haters. Personally I feel both approach have certain advantages on their own. Here is an example of configuring spring without any xml configuration which also includes JPA configuration with annotations.
+
+The code can be downloaded and the testcases can be executed as it is.
+
 ***
-### 1. Add dependencies
+### 1. Add Maven Dependencies
 
 ***
 File : pom.xml
@@ -476,3 +480,5 @@ public class SpringJavaConfigTestClient {
 
 </log4j:configuration>
 ```
+
+One of the major advantage of configuring the EntityManager with annotation is that we can use package scanner otherwise using persistence.xml we had to list all the entity classes or give the jar location.
