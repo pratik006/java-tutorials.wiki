@@ -89,7 +89,7 @@ File : pom.xml
 ### 2. Create the project structure
 ![project structure](https://github.com/pratik006/tutorials/blob/master/spring/annotated-config/docs/spring-java-config.png)
 
-### 3. VO class
+### 3. Create a VO class
 
 ```java
 package com.prapps.tutorial.guice.vo;
@@ -176,7 +176,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 }
 ```
-### Dao Interface
+### 6. Dao Interface
 ```java
 package com.prapps.tutorial.spring.dao.api;
 
@@ -191,7 +191,7 @@ public interface EmployeeDao {
 	List<Employee> findEmployee(String name);
 }
 ```
-### Dao Configuration
+### 7. DaoImpl class
 ```java
 package com.prapps.tutorial.spring.dao.impl;
 
@@ -227,7 +227,7 @@ public class EmployeeDaoImpl implements EmployeeDao {
 }
 
 ```
-### Configuring the ApplicationContext
+### 8. Configuring the ApplicationContext
 ```java
 package com.prapps.tutorial.spring.ioc;
 
@@ -260,7 +260,7 @@ public class AppContext {
 }
 
 ```
-### Persistence Layer Configuration
+### 9. JPA Persistence Configuration
 ```java
 package com.prapps.tutorial.spring.ioc;
 
@@ -343,7 +343,28 @@ public class PersistenceConfig {
 	}
 }
 ```
-### TestClient
+
+It must be kept in mind that @Inject should not be used when injecting the EntityManager as it will create a new instance of entityManager every time. You can avoid this by requesting a transactional EntityManager (also called "shared EntityManager" because it is a shared, thread-safe proxy for the actual transactional EntityManager) to be injected instead of the factory:
+
+The @PersistenceContext annotation has an optional attribute type, which defaults to PersistenceContextType.TRANSACTION. This default is what you need to receive a shared EntityManager proxy. The alternative, PersistenceContextType.EXTENDED, is a completely different affair: This results in a so-called extended EntityManager, which is not thread-safe and hence must not be used in a concurrently accessed component such as a Spring-managed singleton bean. Extended EntityManagers are only supposed to be used in stateful components that, for example, reside in a session, with the lifecycle of the EntityManager not tied to a current transaction but rather being completely up to the application.
+Please refer to [Spring Docs](http://docs.spring.io/spring/docs/current/spring-framework-reference/html/orm.html) for further details.
+
+The @EnableTransactionManagement anotation enables Spring's annotation-driven transaction management capability, similar to the support found in Spring's &lt;tx:*&gt; XML namespace. Please refer to [Spring API](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/transaction/annotation/EnableTransactionManagement.html) for further details.
+
+For reference, the example above can be compared to the following Spring XML configuration:
+```xml
+ <beans>
+     ...
+     <tx:annotation-driven/>
+
+     <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource"/>
+     <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
+         <constructor-arg ref="dataSource"/>
+     </bean>
+ </beans>
+```
+
+### 10. TestClient
 ```java
 package com.prapps.tutorial.spring.java.config;
 
@@ -416,7 +437,7 @@ public class SpringJavaConfigTestClient {
 	}
 }
 ```
-### 6. Log4j.xml
+### 11. Log4j.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
