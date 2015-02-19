@@ -1,4 +1,6 @@
-Here is how we can configure a spring based Java Web Project without any xml configurations (even skipping the web.xml !). This is made pretty easy by the ```javaorg.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer``` class of spring-webmvc.
+Here is how we can configure a spring based Java Web Project without any xml configurations (even skipping the web.xml !). This is made pretty easy by the ```
+org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer
+``` class of spring-webmvc.
 
 The code can be downloaded and the testcases can be executed as it is.
 
@@ -62,7 +64,7 @@ File : pom.xml
 </project>
 ```
 ***
-2. Configure the 
+###2. Configure the WebApplication via Java instead of web.xml or spring-config.xml.
 
 ```java
 package com.prapps.tutorial.spring.web.ioc;
@@ -98,7 +100,7 @@ public class WebAppConfigurer extends AbstractAnnotationConfigDispatcherServletI
 }
 ```
 ***
-3. Configure the Spring Controller
+###3. Configure the Spring Controller
 ```java
 package com.prapps.tutorial.spring.controller;
 
@@ -114,3 +116,24 @@ public class IndexController {
     }
 }
 ```
+
+***
+###4. Create an index page to test the application.
+```html
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Index</title>
+</head>
+<body>
+Welcome !
+</body>
+</html>
+```
+***
+###5. Done !!!
+Deploy the application on server and type the following url
+http://localhost:8080/spring-java-webconfig/
