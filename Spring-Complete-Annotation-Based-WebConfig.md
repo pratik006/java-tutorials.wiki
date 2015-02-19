@@ -145,5 +145,5 @@ http://localhost:8080/spring-java-webconfig/
 ![Screenshot](https://github.com/pratik006/tutorials/blob/master/spring/annotated-web-config/docs/Screenshot.png?raw=true)
 
 ***
-Conclusion
-So we find that we can configure Spring based Web Application even without a web.xml or any xml configuration file and that too as easy as any other HelloWorld program. Spring also allows configuring JPA EntityMangagerFactory without a persistence.xml which is covered [here.](https://github.com/pratik006/tutorials/wiki/Spring-Complete-Annotation-Based-Config)
+###Conclusion
+So we find that configuring Spring based Web Application even without a web.xml or any xml configuration file is quite easy. Spring also allows configuring JPA EntityMangagerFactory without a persistence.xml which is covered [here.](https://github.com/pratik006/tutorials/wiki/Spring-Complete-Annotation-Based-Config)
